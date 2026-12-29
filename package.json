@@ -5,18 +5,22 @@
   "type": "module",
   "main": "src/server.ts",
   "scripts": {
-    "start": "node src/server.ts"
+    "start": "node src/server.ts",
+    "seed": "node src/seeder/admin.seed.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "body-parser": "^2.4.0",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
+    "joi": "^18.3.2",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.7"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
     "@types/express": "^4.17.25",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.6.12"
   }
 }
