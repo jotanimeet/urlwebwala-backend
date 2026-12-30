@@ -77,7 +77,7 @@ const projectSchema = new Schema<IProject>(
 
         status: {
             type: String,
-            enum: ["completed", "in-progress"],
+            enum: ["completed", "in-progress", "Draft", "Planning", "Deployed"],
             default: "in-progress",
         },
 
