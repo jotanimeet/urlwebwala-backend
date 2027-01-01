@@ -18,7 +18,7 @@ const  projectSchema = Joi.object({
 
     category : Joi.string().trim().required(),
 
-    service : Joi.array().items(Joi.string().trim()).default([]),
+    services : Joi.array().items(Joi.string().trim()).default([]),
 
     location: Joi.string().trim().required(),
 

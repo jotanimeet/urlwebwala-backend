@@ -4,7 +4,6 @@ import express from 'express';
 import apiRoutes from './routes/index.ts';
 import errorHandler from './middleware/errorHandler.ts';
 import notFound from './middleware/notFound.ts';
-import connectDB from './config/db.config.ts';
 const app = express();
 
 app.use(express.json());
@@ -13,12 +12,6 @@ app.use(bodyParser.json());
 app.use('/api', apiRoutes);
 app.use(notFound);
 app.use(errorHandler);
-
-const initializeDatabase = async () => {
-    await connectDB();
-};
-
-initializeDatabase();
 
 export default app;
 

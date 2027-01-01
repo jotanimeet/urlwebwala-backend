@@ -11,23 +11,24 @@ import {
     validateProject,
     validateProjectUpdate,
 }from "./project.validator.ts"
+import { authenticateAdmin } from "../middleware/adminAuth.ts";
 
 const router = Router()
 
 //CREATE PROJECT 
 
-router.post ("/",validateProject,create)
+router.post("/", authenticateAdmin, validateProject, create)
 
 //GET ALL PROJECT 
-router.get("/",validateProject,getAll)
+router.get("/", authenticateAdmin, getAll)
 
 //GET PROJECT BY ID 
-router.get("/:id",validateProject,getById)
+router.get("/:id", getById)
 
 //UPDATE PROJECT
-router.put("/:id",validateProjectUpdate,update)
+router.put("/:id", authenticateAdmin, validateProjectUpdate, update)
 
 //DELETE PROJECT 
-router.delete("/:id ",remove)
+router.delete("/:id", authenticateAdmin, remove)
 
 export default router;

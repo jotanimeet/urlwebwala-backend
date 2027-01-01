@@ -11,7 +11,7 @@ export interface IProject extends Document {
     category: string;
     services: string[];
     location: string;
-    status: "completed" | "in-progress" | "Draft" | "Planning" | "Deployed";
+    status: "completed" | "in-progress" | "draft" | "planning" | "deployed";
     socialLinks: {
         x?: string;
         facebook?: string;
@@ -77,7 +77,7 @@ const projectSchema = new Schema<IProject>(
 
         status: {
             type: String,
-            enum: ["completed", "in-progress", "Draft", "Planning", "Deployed"],
+            enum: ["completed", "in-progress", "draft", "planning", "deployed"],
             default: "in-progress",
         },
 

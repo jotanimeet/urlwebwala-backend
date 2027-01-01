@@ -1,16 +1,13 @@
-import mongoose from "mongoose"
-import dotenv  from "dotenv";
-dotenv.config()
+import mongoose from "mongoose";
 
-const connectDB = async()=>{
-    try
-    {
-        await mongoose.connect(String(process.env.DB_URL));
-        console.log(`Database Connected Successfully`)
-
-    }catch(error){
-        console.log(`Database failed to connect : ${error}`);
-        
+const connectDB = async () => {
+    const databaseUrl = process.env.DB_URL?.trim();
+    if (!databaseUrl) {
+        throw new Error("DB_URL is not configured");
     }
-}
+
+    await mongoose.connect(databaseUrl);
+    console.log("Database connected successfully");
+};
+
 export default connectDB;
