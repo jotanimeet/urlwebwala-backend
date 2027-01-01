@@ -3,7 +3,7 @@ import Blog from "../models/blog.model.ts";
 // create Blog
 export const createBlog = async (blogData:any) => {
     const blog = await Blog.create(blogData);
-    return blog;
+    return blog; 
 }
 
 // get all blog
@@ -29,6 +29,6 @@ export const updateBlog = async (id:string, updateData:any) => {
 
 // delete blog
 export const deleteBlog = async (id:string) => {
-    const blog = await Blog.findByIdAndUpdate(id);
+    const blog = await Blog.findByIdAndDelete(id);
     return blog;
 }

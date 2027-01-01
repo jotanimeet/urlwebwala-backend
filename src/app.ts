@@ -2,8 +2,8 @@ import 'dotenv/config';
 import bodyParser from 'body-parser';
 import express from 'express';
 import apiRoutes from './routes/index.ts';
-import errorHandler from './middleware/errorHandler.js';
-import notFound from './middleware/notFound.js';
+import errorHandler from './middleware/errorHandler.ts';
+import notFound from './middleware/notFound.ts';
 import connectDB from './config/db.config.ts';
 const app = express();
 

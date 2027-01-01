@@ -33,7 +33,7 @@ const enquirySchema = new Schema<IEnquiry>(
 
         phone: {
             type: String,
-            required: true,
+            required: true, 
             trim: true,
         },
 

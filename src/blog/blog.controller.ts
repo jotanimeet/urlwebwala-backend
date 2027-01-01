@@ -67,7 +67,8 @@ export const getById = async (
             res.status(404).json({
                 message : "Blog not found"
             });
-        };
+            return;
+        }; 
 
         res.status(200).json({
             message : "blog fetch successfully",
@@ -95,6 +96,7 @@ export const update = async (
             res.status(404).json({
                 message : "blog not found"
             })
+            return;
         };
 
         res.status(200).json({
@@ -120,8 +122,9 @@ export const remove = async (
 
         if (!blog){
             res.status(404).json({
-                message : "blog not found"
-            })
+                message : "Blog not found"
+            });
+            return;
         };
 
         res.status(200).json({

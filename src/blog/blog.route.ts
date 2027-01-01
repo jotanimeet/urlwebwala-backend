@@ -4,26 +4,27 @@ import {
     getAll,
     getById,
     update,
-    remove
+    remove 
 } from "./blog.controller.ts"
 import { validateBlog } from "./blog.validator.ts";
+import { authenticateAdmin } from "../middleware/adminAuth.ts";
 
 const router = Router();
 
 // CREATE BLOG
-router.post("/", validateBlog, create);
+router.post("/", authenticateAdmin, validateBlog, create);
 
 // GET ALL BLOGS
-router.get("/", getAll);
+router.get("/",authenticateAdmin, getAll);
 
 // GET BLOG BY ID
 router.get("/:id", getById);
 
 // UPDATE BLOG
-router.put("/:id", update);
+router.put("/:id", authenticateAdmin, update);
 
 // DELETE BLOG
-router.delete("/:id", remove);
+router.delete("/:id", authenticateAdmin, remove);
 
 export default router;
 

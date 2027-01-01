@@ -10,7 +10,7 @@ export const blogSchema = joi.object({
     slug : joi.string().trim().required().messages({
         "any.required" : "slug is required"
     }),
-    featuredImage: joi.string().uri().required().messages({
+    featuredImage: joi.string().uri().required().messages({ 
     "any.required": "Featured image is required",
     "string.empty": "Featured image is required",
     "string.uri": "Enter a valid image URL"
@@ -65,8 +65,10 @@ export const validateBlog = (
     });
 
     if (error) {
+        console.log(error)
         res.status(400).json({
-            message : "Invalid Blog detail"
+            message : "Invalid Blog detail",
+            data: error.details
         })
         return;
     }

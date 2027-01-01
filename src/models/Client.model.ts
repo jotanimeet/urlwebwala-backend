@@ -1,47 +1,49 @@
-
 import mongoose, { Schema, Document } from "mongoose";
 
-export interface IClientLogo extends Document {
+export interface IClient extends Document {
     name: string;
+    industry: string;
     logoUrl: string;
     altText: string;
     link: string;
     status: "active" | "inactive";
 }
 
-const clientLogoSchema = new Schema<IClientLogo>(
+const clientSchema = new Schema<IClient>(
     {
         name: {
             type: String,
             required: true,
             trim: true,
         },
-
+        industry: {
+            type: String,
+            default: "",
+            trim: true,
+        },
         logoUrl: {
             type: String,
             required: true,
         },
-
         altText: {
             type: String,
-            default: "",
+            required: true,
+            trim: true,
         },
-
         link: {
             type: String,
-            default: "",
+            required: true,
+            trim: true,
         },
-
         status: {
             type: String,
             enum: ["active", "inactive"],
             default: "active",
         },
     },
-    {
-        timestamps: true,
-    }
+    { timestamps: true }
 );
 
-const ClientLogo = mongoose.model<IClientLogo>("ClientLogo",clientLogoSchema);
-export default ClientLogo;
+const Client = mongoose.model<IClient>("Client", clientSchema);
+
+export default Client;

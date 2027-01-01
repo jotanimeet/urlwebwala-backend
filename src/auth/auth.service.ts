@@ -8,7 +8,7 @@ export  const loginAdmin = async(email:string, password:string)=>
 
     // find admin by email;
     const admin = await Admin.findOne({email});
-
+    
     if(!admin){
         throw new Error("Invalid email or password");
     }
